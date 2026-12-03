@@ -1,0 +1,12 @@
+body { font-family: system-ui, sans-serif; margin: 0; background: #f8fafc; color: #0f172a; }
+main { max-width: 860px; margin: 0 auto; padding: 16px; }
+input { width: 100%; padding: 10px; font-size: 1rem; border: 1px solid #cbd5e1; border-radius: 6px; box-sizing: border-box; }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+button { padding: 8px 12px; border: 0; border-radius: 6px; background: #2563eb; color: #fff; cursor: pointer; }
+button:focus-visible { outline: 3px solid #93c5fd; }
+.danger { background: #b91c1c; }
+.message { display: flex; gap: 8px; align-items: center; background: #fef3c7; padding: 10px; border-radius: 6px; margin-bottom: 12px; }
+.message button { margin-left: auto; background: transparent; color: #0f172a; font-size: 1.2rem; }
+table { width: 100%; border-collapse: collapse; background: #fff; }
+th { background: #e2e8f0; text-align: left; }
+th, td { padding: 8px; border-bottom: 1px solid #e2e8f0; }
