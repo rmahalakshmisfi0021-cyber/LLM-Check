@@ -4,7 +4,6 @@ input { width: 100%; padding: 10px; font-size: 1rem; border: 1px solid #cbd5e1; 
 .actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
 button { padding: 8px 12px; border: 0; border-radius: 6px; background: #2563eb; color: #fff; cursor: pointer; }
 button:focus-visible { outline: 3px solid #93c5fd; }
-.danger { background: #b91c1c; }
 .message { display: flex; gap: 8px; align-items: center; background: #fef3c7; padding: 10px; border-radius: 6px; margin-bottom: 12px; }
 .message button { margin-left: auto; background: transparent; color: #0f172a; font-size: 1.2rem; }
 table { width: 100%; border-collapse: collapse; background: #fff; }
