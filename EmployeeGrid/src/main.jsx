@@ -7,6 +7,8 @@ import './styles.css';
 Sentry.init({
   dsn: import.meta.env.VITE_SENTRY_DSN,
   debug: true,
+  // In dev, send events through the Vite proxy (see vite.config.js) so ad blockers do not drop them.
+  tunnel: import.meta.env.DEV ? '/sentry-tunnel' : undefined,
   integrations: [Sentry.browserTracingIntegration()],
   tracesSampleRate: 1.0,
   sendDefaultPii: false,
