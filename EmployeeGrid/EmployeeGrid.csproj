@@ -23,11 +23,6 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <!-- The Sentry DSN comes from the SENTRY_DSN environment variable at build time, so it is never committed. -->
-    <AssemblyMetadata Include="SentryDsn" Value="$(SENTRY_DSN)" />
-  </ItemGroup>
-
-  <ItemGroup>
     <PackageReference Include="Microsoft.Maui.Controls" Version="9.0.14" />
     <PackageReference Include="Sentry.Maui" Version="5.0.0" />
   </ItemGroup>
