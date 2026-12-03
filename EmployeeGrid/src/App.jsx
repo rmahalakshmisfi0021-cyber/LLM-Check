@@ -38,12 +38,14 @@ export default function App() {
     run('sort', () =>
       setRows([...EMPLOYEES].sort((a, b) => a.department.toUpperCase().localeCompare(b.department.toUpperCase()))));
 
-  // Bug: no employee is in "Finance", so the average is NaN.
   const onAverage = () =>
     run('average-salary', () => {
       const finance = EMPLOYEES.filter((x) => x.department === 'Finance');
+      if (finance.length === 0) {
+        setMessage({ title: 'Average salary', text: 'No employees in Finance' });
+        return;
+      }
       const average = finance.reduce((s, x) => s + x.salary, 0) / finance.length;
-      if (Number.isNaN(average)) throw new RangeError('Cannot average salaries of an empty department');
       setMessage({ title: 'Average salary', text: money.format(average) });
     });
 
