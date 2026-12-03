@@ -54,11 +54,10 @@ export default function App() {
       setMessage({ title: 'Tenure', text: `Average tenure: ${(years.reduce((s, y) => s + y, 0) / years.length).toFixed(1)} years` });
     });
 
-  // Bug: employee #99 does not exist.
   const onLoadMissing = () =>
     run('load-employee', () => {
       const employee = EMPLOYEES.find((x) => x.id === 99);
-      setMessage({ title: 'Employee', text: employee.name });
+      setMessage({ title: 'Employee', text: employee ? employee.name : 'Employee #99 was not found.' });
     });
 
   // Bug: the salary text is not a number.
