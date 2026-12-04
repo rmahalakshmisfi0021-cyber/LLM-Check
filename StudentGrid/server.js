@@ -42,5 +42,23 @@ process.on("uncaughtException", async (err) => {
 });
 
 if (process.argv[1] === new URL(import.meta.url).pathname) {
-  server.listen(process.env.PORT ?? 3000, () => console.log("Student Grid running"));
+  server.listen(process.env.PORT ?? 3000, async () => {
+    console.log("Student Grid running");
+    try {
+      raiseStartupException();
+    } catch (err) {
+      try {
+        const r = await triggerIncident({ summary: `Student Grid startup exception: ${err.message}`, details: { stack: err.stack } });
+        console.log(`Startup incident triggered (dedup_key ${r.dedup_key})`);
+      } catch (e) {
+        console.error(`Startup incident not sent: ${e.message}`);
+      }
+    }
+  });
+}
+
+// Intentional exception, raised on every start, to test the PagerDuty integration end to end.
+export function raiseStartupException() {
+  const student = students.find((s) => s.id === 999);
+  return student.name.toUpperCase(); // TypeError: student is undefined
 }
