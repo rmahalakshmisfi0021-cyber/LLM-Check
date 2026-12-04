@@ -108,7 +108,8 @@ async function route(req, res) {
       return json(res, 200, students[index]);
     }
     if (req.method === "DELETE") {
-      students.splice(index, 1);
+      const removed = students.splice(index, 1);
+      console.log(`Deleted student ${removed.name.trim()}`);
       await saveStudents(students);
       res.writeHead(204);
       return res.end();
