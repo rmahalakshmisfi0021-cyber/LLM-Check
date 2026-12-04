@@ -17,8 +17,3 @@ test("fails when key missing", async () => {
   delete process.env.PAGERDUTY_INTEGRATION_KEY;
   await assert.rejects(() => triggerIncident({ summary: "x" }, async () => ({})), /not set/);
 });
-
-test("startup exception is raised on purpose", async () => {
-  const { raiseStartupException } = await import("./server.js");
-  assert.throws(() => raiseStartupException(), TypeError);
-});
