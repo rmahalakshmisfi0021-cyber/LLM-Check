@@ -21,7 +21,7 @@ const json = (res, code, obj) => { res.writeHead(code, { "Content-Type": "applic
 export const server = http.createServer(async (req, res) => {
   if (req.method === "GET" && req.url === "/") { res.writeHead(200, { "Content-Type": "text/html" }); return res.end(page); }
   if (req.method === "GET" && req.url === "/api/students") return json(res, 200, students);
-  if (req.method === "POST" && req.url === "/api/fail") {
+  if (req.method === "POST" && req.url === "/api/fail" && process.env.ENABLE_TEST_INCIDENT === "true") {
     try {
       throw new Error("Simulated Student Grid failure");
     } catch (err) {
