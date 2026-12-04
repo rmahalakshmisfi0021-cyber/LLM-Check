@@ -34,12 +34,12 @@ test("adds and updates a student", async () => {
   assert.equal(pages.length, 0);
 });
 
-test("delete currently fails with a TypeError and pages on-call", async () => {
+test("deletes a student without paging", async () => {
   const r = await call("DELETE", "/api/students/1");
-  assert.equal(r.status, 500);
-  assert.equal(pages.length, 1);
-  assert.match(pages[0].payload.summary, /Cannot read properties of undefined.*DELETE \/api\/students\/1/);
-  pages.length = 0;
+  assert.equal(r.status, 204);
+  const students = await (await call("GET", "/api/students")).json();
+  assert.ok(!students.some((s) => s.id === 1));
+  assert.equal(pages.length, 0);
 });
 
 test("client errors return 4xx without paging", async () => {
