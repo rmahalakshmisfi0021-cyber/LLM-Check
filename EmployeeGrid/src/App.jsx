@@ -1,5 +1,6 @@
 import * as Sentry from '@sentry/react';
 import { useState } from 'react';
+import LogoutPage from './LogoutPage.jsx';
 
 const EMPLOYEES = [
   { id: 1, name: 'Alice Johnson', department: 'Engineering', salary: 95000, hireDate: new Date(2019, 2, 1) },
@@ -16,6 +17,7 @@ export default function App() {
   const [rows, setRows] = useState(EMPLOYEES);
   const [message, setMessage] = useState(null);
   const [crash, setCrash] = useState(false);
+  const [loggedOut, setLoggedOut] = useState(false);
 
   const run = (action, work) => {
     try {
@@ -72,9 +74,18 @@ export default function App() {
   // Unhandled on purpose: thrown during render and caught by Sentry.ErrorBoundary.
   if (crash) throw new Error('Unhandled crash test from Employee Grid');
 
+  if (loggedOut) {
+    return <LogoutPage onLogin={() => setLoggedOut(false)} />;
+  }
+
   return (
     <main>
-      <h1>Employee Grid</h1>
+      <header className="page-header">
+        <h1>Employee Grid</h1>
+        <button type="button" className="secondary" onClick={() => setLoggedOut(true)}>
+          Log out
+        </button>
+      </header>
       <input type="search" aria-label="Filter employees" placeholder="Filter by name or department" onChange={onSearch} />
       <div className="actions">
         <button onClick={onSort}>Sort by department</button>
