@@ -1,5 +1,5 @@
-name: c-sharp description: Create c# related program
-When the user provides C# related code or questions, provide a response that includes:
+name: c-sharp description: Create java related program
+When the user provides java related code or questions, provide a response that includes:
 
 A technical explanation under the heading "Explanation-Your View"
 A practical example under the heading "Example"
