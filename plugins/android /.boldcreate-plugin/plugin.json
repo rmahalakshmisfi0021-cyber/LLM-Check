@@ -1,0 +1,55 @@
+{
+  "$schema": "../../../schemas/boldcreate-plugin.schema.json",
+  "name": "bolddocserver-support",
+  "displayName": "Bold Document Server Support",
+  "version": "0.1.0",
+  "description": "Create, update and route support tickets, reply to conversations, log work, and search the Knowledge Base on Bold Document Server Support.",
+  "author": {
+    "name": "Syncfusion"
+  },
+  "homepage": "https://developer.bolddesk.com/mcp-server/",
+  "repository": "https://github.com/syncfusion/BoldCreate-Plugins",
+  "logo": "assets/logo.png",
+  "category": "customer-support",
+  "keywords": [
+    "bolddocserver-support",
+    "bolddesk",
+    "help desk",
+    "support",
+    "tickets",
+    "knowledge base",
+    "mcp"
+  ],
+  "hostedBy": "vendor",
+  "docs": "https://developer.bolddesk.com/mcp-server/",
+  "rollout": {
+    "phase": 2,
+    "wave": "B"
+  },
+  "supportedByGateway": true,
+  "variables": {},
+  "components": {
+    "mcp": [
+      {
+        "name": "bolddocserver-support",
+        "transport": "streamable-http",
+        "url": "https://support.bolddocserver.com/mcp",
+        "auth": {
+          "type": "oauth",
+          "alternatives": [
+            "header"
+          ]
+        }
+      }
+    ],
+    "skills": [],
+    "rules": [],
+    "hooks": [],
+    "agents": [],
+    "commands": []
+  },
+  "endpointCheck": {
+    "lastLiveCheck": "2026-12-01",
+    "source": "Live probe of support.bolddocserver.com/mcp: an unauthenticated initialize returned HTTP 401 with a BoldDesk MCP resource_metadata link. No client was registered. Tools are those of the BoldDesk MCP Server (developer.bolddesk.com/mcp-server)."
+  }
+}
