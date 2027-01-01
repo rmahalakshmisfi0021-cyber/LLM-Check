@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Simple Notes</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app">
+      <aside class="sidebar">
+        <header class="sidebar-header">
+          <h1>Simple Notes</h1>
+          <button id="new-note" class="btn btn-primary" type="button">New note</button>
+        </header>
+        <input id="search" class="search" type="search" placeholder="Search notes" aria-label="Search notes" />
+        <ul id="note-list" class="note-list" aria-label="Notes"></ul>
+        <p id="empty-list" class="muted hidden">No notes found.</p>
+      </aside>
+
+      <main class="editor">
+        <div id="empty-state" class="empty-state">
+          <p>Select a note or create a new one.</p>
+        </div>
+
+        <form id="note-form" class="note-form hidden">
+          <div class="editor-toolbar">
+            <span id="saved-status" class="muted" aria-live="polite">Saved</span>
+            <button id="delete-note" class="btn btn-danger" type="button">Delete</button>
+          </div>
+          <label class="sr-only" for="note-title">Title</label>
+          <input id="note-title" class="title-input" type="text" placeholder="Untitled" maxlength="200" />
+          <label class="sr-only" for="note-body">Note content</label>
+          <textarea id="note-body" class="body-input" placeholder="Start writing..."></textarea>
+        </form>
+      </main>
+    </div>
+    <script src="app.js"></script>
+  </body>
+</html>
