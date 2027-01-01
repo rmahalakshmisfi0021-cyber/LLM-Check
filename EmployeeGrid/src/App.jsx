@@ -15,7 +15,6 @@ const money = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD
 export default function App() {
   const [rows, setRows] = useState(EMPLOYEES);
   const [message, setMessage] = useState(null);
-  const [crash, setCrash] = useState(false);
 
   const run = (action, work) => {
     try {
@@ -69,9 +68,6 @@ export default function App() {
       setMessage({ title: 'Salary', text: money.format(Number(raw)) });
     });
 
-  // Unhandled on purpose: thrown during render and caught by Sentry.ErrorBoundary.
-  if (crash) throw new Error('Unhandled crash test from Employee Grid');
-
   return (
     <main>
       <h1>Employee Grid</h1>
@@ -82,7 +78,6 @@ export default function App() {
         <button onClick={onTenure}>Tenure report</button>
         <button onClick={onLoadMissing}>Load employee #99</button>
         <button onClick={onParse}>Parse salary</button>
-        <button className="danger" onClick={() => setCrash(true)}>Crash app (unhandled)</button>
       </div>
       {message && (
         <div className="message" role="status">
